@@ -428,7 +428,8 @@ class Build extends Operation {
 
         $imports = [];
 
-        $content = preg_replace_callback('/^[[:blank:]]*use ([^;]+);[[:blank:]]*$/m', function ($matches) use (&$imports) {
+        // (*ANYCRLF) lets $ also match before \r so imports are extracted from CRLF files
+        $content = preg_replace_callback('/(*ANYCRLF)^[[:blank:]]*use ([^;]+);[[:blank:]]*$/m', function ($matches) use (&$imports) {
             $imports[trim($matches[1])] = true;
             return '';
         }, $content);
